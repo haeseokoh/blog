@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기본 정적 웹페이지</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #333333;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        nav {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: bold;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        article {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta {
+            text-align: center;
+            color: #888;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 3rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dropcap::first-letter {
+            font-size: 3.5rem;
+            float: left;
+            line-height: 1;
+            margin-right: 0.5rem;
+            color: var(--accent);
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--accent);
+            margin: 2rem 0;
+            padding-left: 1.5rem;
+            font-style: italic;
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 0.8rem 1.5rem;
+            background: #f1f5f9;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            font-family: sans-serif;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <article>
+        <h1>가장 기본적인 HTML/CSS 구조</h1>
+        <div class="meta">작성일: 2026년 5월 20일 | 카테고리: 웹 퍼블리싱</div>
+
+        <p class="dropcap">이 페이지는 HTML 태그와 CSS 속성만을 사용하여 구축된 가장 기초적인 형태의 정적(Static) 웹페이지입니다. 복잡한 자바스크립트나 프레임워크 없이도, 웹 표준을 준수하며 가독성 높은 훌륭한 문서를 만들 수 있습니다.</p>
+
+        <p>GitHub Pages는 본래 이런 정적 파일들(HTML, CSS, 이미지 등)을 무료로 전 세계에 배포하기 위해 만들어진 서비스입니다. 복잡한 서버 설정이나 데이터베이스 없이 단지 코드를 푸시(Push)하는 것만으로 웹사이트가 완성됩니다.</p>
+
+        <blockquote>
+            "가장 단순한 것이 때로는 가장 완벽한 해결책이 될 수 있습니다. 콘텐츠 그 자체에 집중할 수 있기 때문입니다."
+        </blockquote>
+
+        <p>글꼴 지정(Typography), 여백(Margin/Padding) 설정, 그리고 반응형을 위한 약간의 설정만으로도 이와 같은 깔끔한 블로그나 뉴스레터 형식의 페이지를 누구나 쉽게 만들 수 있습니다.</p>
+
+        <a href="index.html" class="back-btn">← 메인으로 돌아가기</a>
+    </article>
+</body>
+</html>

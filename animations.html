@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS/JS 애니메이션 효과</title>
+    <style>
+        :root {
+            --primary: #ec4899;
+            --bg: #111827;
+            --text: #f9fafb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        header { text-align: center; margin-bottom: 4rem; }
+        h1 { color: var(--primary); font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+        .demo-section {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: #1f2937;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .demo-section h2 { margin-top: 0; border-bottom: 2px solid #374151; padding-bottom: 1rem; }
+
+        /* Demo 1: Hover Effects */
+        .hover-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .btn-hover {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background: transparent;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s ease;
+            z-index: 1;
+        }
+
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--primary);
+            z-index: -1;
+            transition: transform 0.3s ease;
+        }
+
+        /* Slide from left */
+        .btn-slide-left::before { transform: scaleX(0); transform-origin: left; }
+        .btn-slide-left:hover::before { transform: scaleX(1); }
+
+        /* Grow from center */
+        .btn-grow::before { transform: scale(0); border-radius: 50%; }
+        .btn-grow:hover::before { transform: scale(2); }
+
+        /* Demo 2: Keyframe Animations */
+        .bouncing-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            border-radius: 12px;
+            margin: 2rem auto;
+            animation: bounce 2s infinite ease-in-out;
+            box-shadow: 0 10px 15px -3px rgba(236, 72, 153, 0.5);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+
+        /* Demo 3: Scroll Reveal (Simulated with JS) */
+        .reveal-card {
+            background: #374151;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .back-link { color: #9ca3af; text-decoration: none; margin-top: 2rem; }
+        .back-link:hover { color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>인터랙션 & 애니메이션</h1>
+        <p>사용자 경험(UX)을 향상시키는 다양한 시각적 피드백 예시</p>
+    </header>
+
+    <div class="demo-section">
+        <h2>1. 호버(Hover) 트랜지션</h2>
+        <p style="color: #9ca3af; text-align: center;">마우스를 버튼 위에 올려보세요.</p>
+        <div class="hover-buttons">
+            <button class="btn-hover btn-slide-left">왼쪽에서 채우기</button>
+            <button class="btn-hover btn-grow">중앙에서 퍼지기</button>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>2. 무한 키프레임 (Keyframes)</h2>
+        <div class="bouncing-box"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>3. 스크롤/등장 애니메이션 (Scroll Reveal)</h2>
+        <div id="revealContainer">
+            <div class="reveal-card">첫 번째 아이템 등장</div>
+            <div class="reveal-card">두 번째 아이템 등장</div>
+            <div class="reveal-card">세 번째 아이템 등장</div>
+        </div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button onclick="triggerReveal()" style="padding: 0.5rem 1rem; background: #4b5563; color: white; border: none; cursor: pointer; border-radius: 4px;">다시 재생</button>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-link">← 메인으로 돌아가기</a>
+
+    <script>
+        function triggerReveal() {
+            const cards = document.querySelectorAll('.reveal-card');
+            
+            // Reset
+            cards.forEach(card => card.classList.remove('visible'));
+            
+            // Re-trigger with delay
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 200 + 100);
+            });
+        }
+
+        // Initial trigger
+        window.onload = triggerReveal;
+    </script>
+</body>
+</html>

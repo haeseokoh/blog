@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Pages 활용 사례 모음</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #4f46e5;
+            --background-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 1rem 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .card-desc {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-link {
+            color: var(--primary-color);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-link::after {
+            content: '→';
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover .card-link::after {
+            transform: translateX(4px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GitHub Pages 갤러리</h1>
+        <p>무료 호스팅인 GitHub Pages를 활용하여 어디까지 만들 수 있는지 보여주는 다양한 예시 프로젝트입니다.</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <!-- 1. 기본 정적 페이지 -->
+            <a href="basic.html" class="card">
+                <div class="card-icon">📄</div>
+                <h2 class="card-title">기본 정적 웹페이지</h2>
+                <p class="card-desc">HTML과 CSS만을 사용하여 만든 깔끔하고 반응형인 회사/개인 소개 페이지 템플릿입니다.</p>
+                <span class="card-link">예제 보기</span>
+            </a>
+
+            <!-- 2. 인터랙티브 기능 -->
+            <a href="interactive.html" class="card">
+                <div class="card-icon">🎮</div>
+                <h2 class="card-title">인터랙티브 웹 앱</h2>
+                <p class="card-desc">JavaScript를 활용한 동적 상호작용 예시로, 브라우저 상에서 동작하는 할 일 관리(Todo) 및 상태 변화를 보여줍니다.</p>
+                <span class="card-link">예제 보기</span>
+            </a>
+
+            <!-- 3. 외부 API 연동 -->
+            <a href="data-fetch.html" class="card">
+                <div class="card-icon">🌐</div>
+                <h2 class="card-title">외부 데이터(API) 연동</h2>
+                <p class="card-desc">JavaScript의 Fetch API를 사용하여 외부 공공 API에서 실시간으로 데이터를 불러와 화면에 그려주는 예시입니다.</p>
+                <span class="card-link">예제 보기</span>
+            </a>
+
+            <!-- 4. 애니메이션 효과 -->
+            <a href="animations.html" class="card">
+                <div class="card-icon">✨</div>
+                <h2 class="card-title">CSS/JS 애니메이션</h2>
+                <p class="card-desc">웹 페이지를 더욱 생동감 있게 만들어주는 최신 CSS 트랜지션, 키프레임 및 시각적 효과들의 모음입니다.</p>
+                <span class="card-link">예제 보기</span>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 GitHub Pages Showcase. Hosted on GitHub Pages.</p>
+    </footer>
+</body>
+</html>

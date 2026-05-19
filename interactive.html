@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인터랙티브 웹 앱 (JavaScript)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .app-container {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 { margin-top: 0; font-size: 1.8rem; color: #38bdf8; text-align: center; }
+        p.subtitle { text-align: center; color: #94a3b8; font-size: 0.9rem; margin-bottom: 2rem; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            flex-grow: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid #334155;
+            background: #0f172a;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: #38bdf8; }
+
+        button.add-btn {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button.add-btn:hover { background: #7dd3fc; }
+        button.add-btn:active { transform: scale(0.95); }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .task-list::-webkit-scrollbar { width: 6px; }
+        .task-list::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+        .task-item {
+            background: #334155;
+            margin-bottom: 10px;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        .task-item.removing {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .actions { display: flex; gap: 8px; }
+
+        button.icon-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        button.icon-btn:hover { opacity: 1; transform: scale(1.1); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        .back-btn:hover { color: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>인터랙티브 Task 앱</h1>
+        <p class="subtitle">JavaScript를 이용한 DOM 조작 및 상태 관리 시뮬레이션</p>
+        
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="새로운 할 일을 입력하세요..." onkeypress="handleKeyPress(event)">
+            <button class="add-btn" onclick="addTask()">추가</button>
+        </div>
+
+        <ul class="task-list" id="taskList">
+            <!-- Tasks will be added here via JS -->
+        </ul>
+
+        <a href="index.html" class="back-btn">← 메인으로 돌아가기</a>
+    </div>
+
+    <script>
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('taskList');
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') addTask();
+        }
+
+        function addTask() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            const li = document.createElement('li');
+            li.className = 'task-item';
+            
+            li.innerHTML = `
+                <span>${text}</span>
+                <div class="actions">
+                    <button class="icon-btn" onclick="toggleTask(this)" title="완료">✅</button>
+                    <button class="icon-btn" onclick="deleteTask(this)" title="삭제">🗑️</button>
+                </div>
+            `;
+
+            list.prepend(li);
+            input.value = '';
+        }
+
+        function toggleTask(btn) {
+            const li = btn.closest('.task-item');
+            li.classList.toggle('completed');
+        }
+
+        function deleteTask(btn) {
+            const li = btn.closest('.task-item');
+            li.classList.add('removing');
+            setTimeout(() => li.remove(), 300); // Wait for animation
+        }
+
+        // Add some initial data
+        window.onload = () => {
+            const initialTasks = ['GitHub Pages 레포지토리 만들기', 'JavaScript 기본 문법 복습하기'];
+            initialTasks.forEach(task => {
+                input.value = task;
+                addTask();
+            });
+        };
+    </script>
+</body>
+</html>
